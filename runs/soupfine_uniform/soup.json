@@ -1,0 +1,12 @@
+{
+  "kind": "uniform",
+  "members": [
+    "fitz3x_fine_color",
+    "fitz3x_fine"
+  ],
+  "val_macro_f1": 0.776987378977934,
+  "member_val_macro_f1": {
+    "fitz3x_fine_color": 0.7789525771715078,
+    "fitz3x_fine": 0.769167472800449
+  }
+}

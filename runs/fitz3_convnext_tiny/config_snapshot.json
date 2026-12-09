@@ -1,0 +1,74 @@
+{
+  "seed": 42,
+  "deterministic": false,
+  "data": {
+    "splits_dir": "data/splits_fitz3",
+    "classes_json": "data/splits_fitz3/classes.json",
+    "img_size": 224,
+    "num_workers": 8,
+    "sampler": "balanced"
+  },
+  "model": {
+    "name": "convnext_tiny.fb_in22k_ft_in1k",
+    "pretrained": true,
+    "drop_rate": 0.3,
+    "drop_path_rate": 0.2,
+    "grad_checkpointing": false
+  },
+  "train": {
+    "batch_size": 24,
+    "grad_accum": 2,
+    "amp": true,
+    "channels_last": true,
+    "clip_grad_norm": 1.0,
+    "ema": false,
+    "ema_decay": 0.9998,
+    "early_stop_patience": 8
+  },
+  "phases": [
+    {
+      "epochs": 3,
+      "unfreeze": "head",
+      "lr": 0.001,
+      "warmup": 1
+    },
+    {
+      "epochs": 5,
+      "unfreeze": "last2",
+      "lr": 0.0005,
+      "warmup": 1
+    },
+    {
+      "epochs": 24,
+      "unfreeze": "all",
+      "lr": 0.0001,
+      "warmup": 2
+    }
+  ],
+  "optim": {
+    "weight_decay": 0.05,
+    "betas": [
+      0.9,
+      0.999
+    ]
+  },
+  "loss": {
+    "type": "focal",
+    "gamma": 2.0,
+    "label_smoothing": 0.1,
+    "class_weight": "none"
+  },
+  "mixup": {
+    "enabled": true,
+    "mixup_alpha": 0.2,
+    "cutmix_alpha": 1.0,
+    "prob": 0.5,
+    "switch_prob": 0.5
+  },
+  "tta": {
+    "enabled": true
+  },
+  "output": {
+    "dir": "runs/fitz3_convnext_tiny"
+  }
+}

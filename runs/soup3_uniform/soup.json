@@ -1,0 +1,20 @@
+{
+  "kind": "uniform",
+  "members": [
+    "fitz3x_color",
+    "fitz3n_convnext_tiny",
+    "fitz3x_fairdisco",
+    "fitz3x_nomix",
+    "fitz3x_seed43",
+    "fitz3_convnext_tiny"
+  ],
+  "val_macro_f1": 0.7302455350601088,
+  "member_val_macro_f1": {
+    "fitz3x_color": 0.7461543982052552,
+    "fitz3n_convnext_tiny": 0.7380093865449728,
+    "fitz3x_fairdisco": 0.7348505431911786,
+    "fitz3x_nomix": 0.7316645129231958,
+    "fitz3x_seed43": 0.7261441171433342,
+    "fitz3_convnext_tiny": 0.7240328598719076
+  }
+}

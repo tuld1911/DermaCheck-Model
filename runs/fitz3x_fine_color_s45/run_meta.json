@@ -1,0 +1,15 @@
+{
+  "env": {
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "cuda_available": true,
+    "timm": "1.0.28",
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "vram_gb": 7.6
+  },
+  "classes": [
+    "benign",
+    "malignant",
+    "non-neoplastic"
+  ]
+}

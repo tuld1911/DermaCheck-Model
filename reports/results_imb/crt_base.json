@@ -1,0 +1,68 @@
+{
+  "run": "fitz3_convnext_tiny",
+  "train_counts": [
+    1056,
+    1177,
+    5742
+  ],
+  "heads": {
+    "baseline": {
+      "cv_macro_f1": 0.9858433439578844,
+      "cv_macro_f1_std": 0.005419413155752757,
+      "cv_ap_malignant": 0.9983788474530506,
+      "val_macro_f1": 0.7251383112909471,
+      "val_accuracy": 0.8410886742756805
+    },
+    "class_weight": {
+      "cv_macro_f1": 0.985225832284059,
+      "cv_macro_f1_std": 0.0048964625839802555,
+      "cv_ap_malignant": 0.9987091290896354,
+      "val_macro_f1": 0.724925858322063,
+      "val_accuracy": 0.839332748024583
+    },
+    "ros_1_1": {
+      "cv_macro_f1": 0.9842855418655809,
+      "cv_macro_f1_std": 0.005394511132766547,
+      "cv_ap_malignant": 0.9982677340009933,
+      "val_macro_f1": 0.7253188039177533,
+      "val_accuracy": 0.8402107111501317
+    },
+    "rus_1_1": {
+      "cv_macro_f1": 0.9810076142201254,
+      "cv_macro_f1_std": 0.005311322328830032,
+      "cv_ap_malignant": 0.9980080548187938,
+      "val_macro_f1": 0.7195212616970714,
+      "val_accuracy": 0.8279192273924495
+    },
+    "smote_1_3": {
+      "cv_macro_f1": 0.9858564428549339,
+      "cv_macro_f1_std": 0.005274949548234071,
+      "cv_ap_malignant": 0.9983884252303232,
+      "val_macro_f1": 0.7251162138315242,
+      "val_accuracy": 0.8410886742756805
+    },
+    "smote_1_2": {
+      "cv_macro_f1": 0.9849976062864588,
+      "cv_macro_f1_std": 0.005172703196637212,
+      "cv_ap_malignant": 0.998320819154159,
+      "val_macro_f1": 0.7278494318377996,
+      "val_accuracy": 0.8419666374012291
+    },
+    "smote_1_1": {
+      "cv_macro_f1": 0.9837399952794623,
+      "cv_macro_f1_std": 0.005922417684202053,
+      "cv_ap_malignant": 0.997951965284129,
+      "val_macro_f1": 0.7253183520399183,
+      "val_accuracy": 0.8402107111501317
+    },
+    "adasyn_1_1": {
+      "cv_macro_f1": 0.9841167844822596,
+      "cv_macro_f1_std": 0.005979277173279512,
+      "cv_ap_malignant": 0.9976318253368539,
+      "val_macro_f1": 0.731433021237331,
+      "val_accuracy": 0.8437225636523266
+    }
+  },
+  "cv_best": "smote_1_3",
+  "val_best": "adasyn_1_1"
+}

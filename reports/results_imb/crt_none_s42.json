@@ -1,0 +1,68 @@
+{
+  "run": "fitz3i_none_s42",
+  "train_counts": [
+    1056,
+    1177,
+    5742
+  ],
+  "heads": {
+    "baseline": {
+      "cv_macro_f1": 0.9230328813751317,
+      "cv_macro_f1_std": 0.009542841652318335,
+      "cv_ap_malignant": 0.9632248672804213,
+      "val_macro_f1": 0.7088547346727214,
+      "val_accuracy": 0.8182616330114135
+    },
+    "class_weight": {
+      "cv_macro_f1": 0.9184121002441872,
+      "cv_macro_f1_std": 0.011932480931770512,
+      "cv_ap_malignant": 0.9610581090938799,
+      "val_macro_f1": 0.7047263443796887,
+      "val_accuracy": 0.8129938542581212
+    },
+    "ros_1_1": {
+      "cv_macro_f1": 0.914975412707949,
+      "cv_macro_f1_std": 0.010876023792396052,
+      "cv_ap_malignant": 0.9572840765428696,
+      "val_macro_f1": 0.7087770301267696,
+      "val_accuracy": 0.8156277436347673
+    },
+    "rus_1_1": {
+      "cv_macro_f1": 0.894910949988559,
+      "cv_macro_f1_std": 0.003739084994042371,
+      "cv_ap_malignant": 0.9638464060726749,
+      "val_macro_f1": 0.6930544368632504,
+      "val_accuracy": 0.7919227392449517
+    },
+    "smote_1_3": {
+      "cv_macro_f1": 0.919769434417209,
+      "cv_macro_f1_std": 0.011567762182061757,
+      "cv_ap_malignant": 0.9601238913852701,
+      "val_macro_f1": 0.7065310141122415,
+      "val_accuracy": 0.8165057067603161
+    },
+    "smote_1_2": {
+      "cv_macro_f1": 0.917074664100574,
+      "cv_macro_f1_std": 0.011096029666629963,
+      "cv_ap_malignant": 0.9591464632110579,
+      "val_macro_f1": 0.7026921342160035,
+      "val_accuracy": 0.8129938542581212
+    },
+    "smote_1_1": {
+      "cv_macro_f1": 0.9126219351279043,
+      "cv_macro_f1_std": 0.009661347213519094,
+      "cv_ap_malignant": 0.9567876132487202,
+      "val_macro_f1": 0.7046587219738218,
+      "val_accuracy": 0.8129938542581212
+    },
+    "adasyn_1_1": {
+      "cv_macro_f1": 0.9025545353255972,
+      "cv_macro_f1_std": 0.009837753753094324,
+      "cv_ap_malignant": 0.9505710835049641,
+      "val_macro_f1": 0.6913571307217828,
+      "val_accuracy": 0.8024582967515365
+    }
+  },
+  "cv_best": "baseline",
+  "val_best": "baseline"
+}

@@ -1,0 +1,3 @@
+# Declaration of Originality
+
+I declare that this thesis, "{title}", is my own work, carried out under the supervision of {supervisor} at FPT University, and has not been submitted, in whole or in part, for any other degree or qualification at this or any other institution. Where the work of others has been used, it has been acknowledged and cited. The datasets used in this thesis (Fitzpatrick17k, Fitzpatrick17k-C, DDI and PAD-UFES-20) are publicly released by their authors and are used under their respective licences; images from DDI are used for evaluation only and are not reproduced in this document.

@@ -1,0 +1,10 @@
+{
+  "no_gradcam": {
+    "median_ms": 10.8,
+    "p95_ms": 21.7
+  },
+  "gradcam": {
+    "median_ms": 22.6,
+    "p95_ms": 34.6
+  }
+}

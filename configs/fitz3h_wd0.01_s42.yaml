@@ -1,0 +1,70 @@
+# =============================================================================
+# DÒ HYPERPARAMETER fitz3h_wd0.01_s42: weight decay = 0,01, seed 42 — mọi thứ khác giữ như fitz3_convnext_tiny
+# Chọn chỉ theo val macro-F1 (trung bình 2 seed); test / DDI không dùng để chọn
+# Split = cột partition của bản -C (đã gỡ ảnh trùng/rò rỉ).
+# Recipe: progressive fine-tuning 3 pha + focal + balanced sampler + mixup + TTA.
+# =============================================================================
+seed: 42
+deterministic: false          # true = chậm hơn nhưng bit-exact reproducible
+
+data:
+  # Thư mục chứa 3 file split CSV do scripts/prepare_split.py sinh ra.
+  splits_dir: data/splits_fitz3
+  classes_json: data/splits_fitz3/classes.json
+  img_size: 224
+                              # Muốn 384 (thêm ~1-2% acc): bật grad_checkpointing
+                              # và hạ batch xuống 12 (xem ghi chú bên dưới).
+  num_workers: 8
+  # Cân bằng lớp: sampler lấy mẫu đều các lớp hiếm.
+  sampler: balanced           # balanced | none
+
+model:
+  name: convnext_tiny.fb_in22k_ft_in1k
+  pretrained: true
+  drop_rate: 0.3              # dropout ở classifier
+  drop_path_rate: 0.2         # stochastic depth
+  grad_checkpointing: false   # true = tiết kiệm VRAM (cho phép 384px/batch cao)
+
+# ------- Ràng buộc bộ nhớ 8 GB -------
+train:
+  batch_size: 24
+  grad_accum: 2               # batch hiệu dụng = 24 * 2 = 48
+  amp: true                   # mixed precision fp16 — bắt buộc để vừa 8 GB
+  channels_last: true         # +tốc độ trên tensor core
+  clip_grad_norm: 1.0
+  ema: false                  # tắt: decay 0.9998 warmup quá chậm cho run ~30 epoch
+  ema_decay: 0.9998
+  early_stop_patience: 8      # dừng nếu val macro-F1 không cải thiện
+
+# ------- Progressive fine-tuning (3 pha) -------
+# Mỗi pha rebuild optimizer + cosine scheduler riêng. 'unfreeze':
+#   head  = chỉ classifier + conv_head/bn2 (đóng băng backbone)
+#   lastK = mở thêm K stage cuối của backbone
+#   all   = mở toàn bộ
+phases:
+  - {epochs: 3,  unfreeze: head,  lr: 1.0e-3, warmup: 1}
+  - {epochs: 5,  unfreeze: last2, lr: 5.0e-4, warmup: 1}
+  - {epochs: 24, unfreeze: all,   lr: 1.0e-4, warmup: 2}
+
+optim:
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+
+loss:
+  type: focal                 # focal | ce
+  gamma: 2.0                  # focal focusing
+  label_smoothing: 0.1        # bỏ qua khi mixup bật (mixup tự smooth)
+  class_weight: none          # none | inverse | effective (alpha cho focal)
+
+mixup:
+  enabled: true
+  mixup_alpha: 0.2
+  cutmix_alpha: 1.0
+  prob: 0.5
+  switch_prob: 0.5
+
+tta:
+  enabled: true               # eval: trung bình softmax qua [gốc, hflip, vflip]
+
+output:
+  dir: runs/fitz3h_wd0.01_s42

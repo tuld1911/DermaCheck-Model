@@ -1,0 +1,29 @@
+{
+  "device": "NVIDIA GeForce RTX 4060",
+  "runs": {
+    "fitz3_effnet_b0": {
+      "params_m": 4.0,
+      "img_size": 256,
+      "ms_single": 2.58,
+      "ms_tta": 7.68
+    },
+    "fitz3_resnet50": {
+      "params_m": 23.5,
+      "img_size": 224,
+      "ms_single": 2.31,
+      "ms_tta": 6.91
+    },
+    "fitz3_convnext_tiny": {
+      "params_m": 27.8,
+      "img_size": 224,
+      "ms_single": 2.73,
+      "ms_tta": 8.08
+    },
+    "fitz3_effnetv2s": {
+      "params_m": 20.2,
+      "img_size": 300,
+      "ms_single": 5.4,
+      "ms_tta": 16.22
+    }
+  }
+}

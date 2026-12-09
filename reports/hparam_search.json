@@ -1,0 +1,12 @@
+{
+  "margin": 0.01,
+  "decisions": {
+    "Learning rate pha 3": "2e-4",
+    "Focal γ": "2",
+    "Weight decay": "0.05"
+  },
+  "changed": {
+    "Learning rate pha 3": "2e-4"
+  },
+  "center_mean": 0.7250884885076209
+}

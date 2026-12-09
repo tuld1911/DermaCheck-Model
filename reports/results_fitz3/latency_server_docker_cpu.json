@@ -1,0 +1,15 @@
+{
+  "setup": "Docker (Podman) container, CPU only, Apple M-series host, 5 vCPU VM; 30 requests each, after 3 warm-up",
+  "image": "03_lanh_tinh_day_sung_tiet_ba.png",
+  "tta": true,
+  "false": {
+    "server_median": 211.5,
+    "server_p95": 251.2,
+    "wall_median": 218.4
+  },
+  "true": {
+    "server_median": 623.5,
+    "server_p95": 658.6,
+    "wall_median": 630.0
+  }
+}
